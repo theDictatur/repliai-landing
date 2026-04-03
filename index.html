@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RepliAI — Répondez à vos avis Google avec l'IA</title>
+  <meta name="description" content="RepliAI automatise les réponses à vos avis Google grâce à l'intelligence artificielle. Gagnez du temps, améliorez votre réputation en ligne.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #ffffff;
+      --color-surface-offset: #f0ede8;
+      --color-divider: #dcd9d5;
+      --color-border: #d4d1ca;
+      --color-text: #28251d;
+      --color-text-muted: #7a7974;
+      --color-text-faint: #bab9b4;
+      --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #cedcd8;
+      --color-shadow-sm: 0 1px 3px rgba(40,37,29,0.07);
+      --color-shadow-md: 0 4px 16px rgba(40,37,29,0.09);
+      --color-shadow-lg: 0 12px 40px rgba(40,37,29,0.12);
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+      --radius-xl: 1rem; --radius-full: 9999px;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-hero: clamp(2.8rem, 1rem + 6vw, 5.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+      --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+      --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+      --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d;
+      --color-surface-offset: #1d1c1a; --color-divider: #262523; --color-border: #393836;
+      --color-text: #cdccca; --color-text-muted: #797876; --color-text-faint: #5a5957;
+      --color-text-inverse: #2b2a28; --color-primary: #4f98a3; --color-primary-hover: #227f8b;
+      --color-primary-highlight: #313b3b;
+      --color-shadow-sm: 0 1px 3px rgba(0,0,0,0.25);
+      --color-shadow-md: 0 4px 16px rgba(0,0,0,0.35);
+      --color-shadow-lg: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background: var(--color-bg); line-height: 1.6; min-height: 100dvh; }
+    img, svg { display: block; max-width: 100%; }
+    h1,h2,h3,h4 { text-wrap: balance; line-height: 1.15; }
+    p, li { text-wrap: pretty; }
+    a, button { transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition); }
+    button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+    nav { position: sticky; top: 0; z-index: 100; background: oklch(from var(--color-bg) l c h / 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid oklch(from var(--color-text) l c h / 0.08); padding: var(--space-4) 0; }
+    .nav-inner { max-width: 1100px; margin: auto; padding: 0 var(--space-6); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+    .logo { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--color-text); font-weight: 600; font-size: var(--text-base); }
+    .nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+    .btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0.55em 1.2em; border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .btn-ghost { color: var(--color-text-muted); }
+    .btn-ghost:hover { color: var(--color-text); }
+    .btn-primary { background: var(--color-primary); color: white; box-shadow: var(--color-shadow-sm); }
+    .btn-primary:hover { background: var(--color-primary-hover); box-shadow: var(--color-shadow-md); }
+    .theme-toggle { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full); color: var(--color-text-muted); }
+    .theme-toggle:hover { background: var(--color-surface-offset); color: var(--color-text); }
+    .hero { padding: clamp(var(--space-16), 10vw, var(--space-24)) var(--space-6) clamp(var(--space-12), 8vw, var(--space-20)); max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: center; }
+    @media (max-width: 768px) { .hero { grid-template-columns: 1fr; gap: var(--space-10); } }
+    .hero-badge { display: inline-flex; align-items: center; gap: var(--space-2); background: var(--color-primary-highlight); color: var(--color-primary); font-size: var(--text-xs); font-weight: 600; padding: 0.3em 0.9em; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-5); }
+    .hero h1 { font-family: var(--font-display); font-size: var(--text-hero); font-weight: 400; color: var(--color-text); margin-bottom: var(--space-6); line-height: 1.05; }
+    .hero h1 em { font-style: italic; color: var(--color-primary); }
+    .hero p { font-size: var(--text-lg); color: var(--color-text-muted); margin-bottom: var(--space-8); max-width: 48ch; line-height: 1.6; }
+    .hero-cta { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+    .btn-large { padding: 0.7em 1.6em; font-size: var(--text-base); border-radius: var(--radius-full); }
+    .hero-note { font-size: var(--text-xs); color: var(--color-text-faint); }
+    .hero-visual { position: relative; }
+    .review-card { background: var(--color-surface-2); border-radius: var(--radius-xl); box-shadow: var(--color-shadow-lg); padding: var(--space-5); border: 1px solid oklch(from var(--color-text) l c h / 0.07); }
+    .review-header { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+    .review-avatar { width: 40px; height: 40px; border-radius: var(--radius-full); background: linear-gradient(135deg, #e8d5b0, #c9a87c); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--text-sm); color: #6b4c1e; flex-shrink: 0; }
+    .review-meta { flex: 1; }
+    .review-name { font-weight: 600; font-size: var(--text-sm); }
+    .review-stars { color: #f59e0b; font-size: var(--text-xs); letter-spacing: 1px; }
+    .review-text { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.55; margin-bottom: var(--space-4); }
+    .ai-reply { background: var(--color-primary-highlight); border-radius: var(--radius-lg); padding: var(--space-4); }
+    .ai-label { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-2); }
+    .ai-label span { background: var(--color-primary); color: white; padding: 0.15em 0.5em; border-radius: var(--radius-full); font-size: 0.65rem; }
+    .ai-reply p { font-size: var(--text-sm); color: var(--color-text); line-height: 1.55; }
+    .typing-dots { display: inline-flex; gap: 3px; align-items: center; margin-left: var(--space-2); }
+    .typing-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary); animation: dot 1.2s infinite; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dot { 0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+    .floating-card { position: absolute; bottom: -20px; right: -16px; background: var(--color-surface-2); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); box-shadow: var(--color-shadow-md); border: 1px solid oklch(from var(--color-text) l c h / 0.07); display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: 500; }
+    .stat-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+    .section { padding: clamp(var(--space-12), 8vw, var(--space-24)) var(--space-6); }
+    .section-inner { max-width: 1100px; margin: auto; }
+    .section-label { font-size: var(--text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary); margin-bottom: var(--space-4); }
+    .section-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400; color: var(--color-text); margin-bottom: var(--space-5); line-height: 1.1; }
+    .section-subtitle { font-size: var(--text-base); color: var(--color-text-muted); max-width: 52ch; line-height: 1.65; margin-bottom: var(--space-12); }
+    .features-bg { background: var(--color-surface); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+    @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
+    .feature-card { background: var(--color-surface-2); border-radius: var(--radius-xl); padding: var(--space-6); border: 1px solid oklch(from var(--color-text) l c h / 0.07); box-shadow: var(--color-shadow-sm); transition: box-shadow var(--transition), transform var(--transition); }
+    .feature-card:hover { box-shadow: var(--color-shadow-md); transform: translateY(-2px); }
+    .feature-icon { width: 44px; height: 44px; margin-bottom: var(--space-4); color: var(--color-primary); }
+    .feature-card h3 { font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-2); }
+    .feature-card p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+    @media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+    .step-number { font-family: var(--font-display); font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 400; color: var(--color-primary-highlight); line-height: 1; margin-bottom: var(--space-3); }
+    .step h3 { font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-2); }
+    .step p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+    .testimonials-bg { background: var(--color-surface); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+    @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .testimonials-grid { grid-template-columns: 1fr; } }
+    .testimonial-card { background: var(--color-surface-2); border-radius: var(--radius-xl); padding: var(--space-6); border: 1px solid oklch(from var(--color-text) l c h / 0.07); box-shadow: var(--color-shadow-sm); }
+    .testimonial-stars { color: #f59e0b; font-size: var(--text-sm); margin-bottom: var(--space-3); }
+    .testimonial-text { font-size: var(--text-sm); color: var(--color-text); line-height: 1.65; margin-bottom: var(--space-4); font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: var(--space-3); }
+    .testimonial-avatar { width: 36px; height: 36px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--text-xs); color: white; flex-shrink: 0; }
+    .testimonial-name { font-size: var(--text-sm); font-weight: 600; }
+    .testimonial-role { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .cta-band { background: var(--color-primary); padding: clamp(var(--space-12), 7vw, var(--space-20)) var(--space-6); text-align: center; }
+    .cta-band h2 { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400; color: white; margin-bottom: var(--space-4); }
+    .cta-band p { font-size: var(--text-base); color: rgba(255,255,255,0.75); margin-bottom: var(--space-8); }
+    .btn-white { background: white; color: var(--color-primary); font-weight: 600; }
+    .btn-white:hover { background: var(--color-bg); }
+    footer { padding: var(--space-10) var(--space-6); border-top: 1px solid var(--color-divider); }
+    .footer-inner { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+    .footer-copy { font-size: var(--text-xs); color: var(--color-text-faint); }
+    .footer-links { display: flex; gap: var(--space-5); }
+    .footer-links a { font-size: var(--text-xs); color: var(--color-text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--color-text); }
+    .stats-bar { background: var(--color-surface); border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); padding: var(--space-6); }
+    .stats-inner { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-around; gap: var(--space-6); flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-value { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 400; color: var(--color-text); display: block; }
+    .stat-label { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="RepliAI logo">
+        <rect width="28" height="28" rx="8" fill="#01696f"/>
+        <path d="M8 10h8M8 14h12M8 18h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="21" cy="18" r="4" fill="white"/>
+        <path d="M19.5 18l1 1 2-2" stroke="#01696f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      RepliAI
+    </a>
+    <div class="nav-actions">
+      <a href="#fonctionnalites" class="btn btn-ghost">Fonctionnalités</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Basculer le thème">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary">Demander l'accès</a>
+    </div>
+  </div>
+</nav>
+<section style="background: var(--color-bg);">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Propulsé par l'IA
+      </div>
+      <h1>Répondez à vos avis Google <em>sans effort</em></h1>
+      <p>RepliAI génère des réponses personnalisées et professionnelles à vos avis Google My Business en quelques secondes grâce à l'intelligence artificielle.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary btn-large">Commencer gratuitement</a>
+        <a href="#comment-ca-marche" class="btn btn-ghost btn-large">Voir comment ça marche →</a>
+      </div>
+      <p class="hero-note" style="margin-top: var(--space-4);">Aucune carte bancaire requise · Gratuit 14 jours</p>
+    </div>
+    <div class="hero-visual">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">M</div>
+          <div class="review-meta">
+            <div class="review-name">Marie Durand</div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <div style="font-size: var(--text-xs); color: var(--color-text-faint);">Il y a 2h</div>
+        </div>
+        <p class="review-text">Excellent service, équipe très accueillante et plats délicieux. Je reviendrai sans hésiter !</p>
+        <div class="ai-reply">
+          <div class="ai-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Réponse IA générée <span>REPLI AI</span>
+          </div>
+          <p>Merci infiniment Marie pour ce retour chaleureux ! 🙏 Votre fidélité nous touche énormément. Nous serons ravis de vous accueillir à nouveau très bientôt.<div class="typing-dots"><span></span><span></span><span></span></div></p>
+        </div>
+      </div>
+      <div class="floating-card">
+        <div class="stat-dot"></div>
+        <span>+127 réponses envoyées aujourd'hui</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-value">98%</span><span class="stat-label">Taux de satisfaction</span></div>
+    <div class="stat"><span class="stat-value">3s</span><span class="stat-label">Temps de réponse moyen</span></div>
+    <div class="stat"><span class="stat-value">+500</span><span class="stat-label">Établissements actifs</span></div>
+    <div class="stat"><span class="stat-value">4.8★</span><span class="stat-label">Note moyenne clients</span></div>
+  </div>
+</div>
+<section class="section features-bg" id="fonctionnalites">
+  <div class="section-inner">
+    <div class="section-label">Fonctionnalités</div>
+    <h2 class="section-title">Tout ce dont vous avez besoin<br>pour gérer votre réputation</h2>
+    <p class="section-subtitle">RepliAI connecte votre fiche Google My Business et prend en charge la gestion complète de vos avis clients.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Réponses IA personnalisées</h3>
+        <p>Chaque réponse est adaptée au contenu de l'avis, au ton du client et à l'identité de votre établissement.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Réponse en moins de 3 secondes</h3>
+        <p>Dès qu'un nouvel avis est détecté, RepliAI génère et publie une réponse instantanément, 24h/24.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3zM3 9h18M9 21V9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Tableau de bord centralisé</h3>
+        <p>Gérez tous vos établissements depuis un seul endroit. Suivez les avis, les réponses et les performances.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Validation avant envoi</h3>
+        <p>Relisez et modifiez chaque réponse avant publication. Vous gardez le contrôle total sur votre communication.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Analyse de sentiment</h3>
+        <p>RepliAI détecte les avis négatifs et vous alerte en priorité pour une gestion proactive de votre e-réputation.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><path d="M8 21h8M12 17v4" stroke-linecap="round"/></svg>
+        <h3>Multi-établissements</h3>
+        <p>Gérez une chaîne de restaurants, d'hôtels ou de boutiques depuis un compte unique avec des profils distincts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="comment-ca-marche">
+  <div class="section-inner">
+    <div class="section-label">Comment ça marche</div>
+    <h2 class="section-title">Opérationnel en 3 minutes</h2>
+    <p class="section-subtitle">Connectez votre compte Google, personnalisez votre ton, laissez l'IA faire le reste.</p>
+    <div class="steps">
+      <div class="step"><div class="step-number">01</div><h3>Connectez votre fiche Google</h3><p>Liez votre compte Google My Business en un clic. RepliAI importe automatiquement tous vos établissements et avis existants.</p></div>
+      <div class="step"><div class="step-number">02</div><h3>Définissez votre ton</h3><p>Choisissez le style de réponse qui correspond à votre marque : formel, chaleureux, décontracté... L'IA s'adapte à votre identité.</p></div>
+      <div class="step"><div class="step-number">03</div><h3>Laissez RepliAI gérer</h3><p>Chaque nouvel avis reçoit une réponse personnalisée. Vous êtes notifié et pouvez valider avant envoi si vous le souhaitez.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section testimonials-bg">
+  <div class="section-inner">
+    <div class="section-label">Témoignages</div>
+    <h2 class="section-title">Ils font confiance à RepliAI</h2>
+    <p class="section-subtitle">Des gérants de restaurants, hôtels et commerces utilisent RepliAI au quotidien.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Avant RepliAI, je passais 1h par semaine à répondre aux avis. Maintenant c'est automatique et les réponses sont bien meilleures que les miennes."</p><div class="testimonial-author"><div class="testimonial-avatar" style="background: #8b5cf6;">T</div><div><div class="testimonial-name">Thomas Leroux</div><div class="testimonial-role">Gérant, Brasserie Le Central</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Notre note Google est passée de 4.1 à 4.6 en 2 mois. Les clients voient qu'on répond rapidement et ça fait la différence."</p><div class="testimonial-author"><div class="testimonial-avatar" style="background: #f59e0b;">S</div><div><div class="testimonial-name">Sophie Martin</div><div class="testimonial-role">Directrice, Hôtel Les Pins</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Parfait pour gérer mes 4 restaurants. Un seul outil, tout centralisé. Je recommande à tous les restaurateurs."</p><div class="testimonial-author"><div class="testimonial-avatar" style="background: #01696f;">K</div><div><div class="testimonial-name">Karim Benali</div><div class="testimonial-role">Propriétaire, Groupe Saveurs</div></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="cta-band" id="contact">
+  <div style="max-width: 640px; margin: auto;">
+    <h2>Prêt à automatiser vos réponses Google ?</h2>
+    <p>Rejoignez les établissements qui gagnent du temps et améliorent leur réputation avec RepliAI.</p>
+    <a href="mailto:contact@repliai.fr" class="btn btn-white btn-large">Demander l'accès gratuit →</a>
+  </div>
+</section>
+<footer>
+  <div class="footer-inner">
+    <div style="display:flex; align-items:center; gap: var(--space-2);">
+      <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#01696f"/><path d="M8 10h8M8 14h12M8 18h6" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="18" r="4" fill="white"/><path d="M19.5 18l1 1 2-2" stroke="#01696f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span style="font-size: var(--text-sm); font-weight: 600; color: var(--color-text);">RepliAI</span>
+    </div>
+    <p class="footer-copy">© 2026 RepliAI. Tous droits réservés.</p>
+    <div class="footer-links"><a href="#">Confidentialité</a><a href="#">CGU</a><a href="mailto:contact@repliai.fr">Contact</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  const moon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const sun = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  if(t) {
+    t.innerHTML = d === 'dark' ? sun : moon;
+    t.addEventListener('click', () => { d = d === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', d); t.innerHTML = d === 'dark' ? sun : moon; });
+  }
+  const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+  document.querySelectorAll('.feature-card, .step, .testimonial-card').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    observer.observe(el);
+  });
+  const style = document.createElement('style');
+  style.textContent = '.visible { opacity: 1 !important; transform: translateY(0) !important; }';
+  document.head.appendChild(style);
+})();
+</script>
+</body>
+</html>
